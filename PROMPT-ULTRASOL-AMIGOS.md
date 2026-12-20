@@ -34,7 +34,7 @@ https://raw.githubusercontent.com/enekosuke/pokemon-duallocke-3ds/ultrasol-amigo
 Con Azahar cerrado:
 
 ```
-python "<carpeta>\randomize-ultrasol.py" --rom "<ruta completa de mi ROM.3ds>"
+python "<carpeta>\scripts\randomize-ultrasol.py" --rom "<ruta completa de mi ROM.3ds>"
 ```
 
 - **No pongas número de semilla**: así me toca una aleatoria, distinta a la de mis amigos. (Solo si quiero repetir una concreta se pone el número como primer argumento.)
@@ -72,6 +72,22 @@ Crea en mi escritorio `Jugar UltraSol Nexus.bat` (finales de línea CRLF) que:
 
 ## Paso 6. Comprueba que arranca
 Abre el juego con el lanzador (avísame antes). Debe llegar al **selector de idioma** en menos de un minuto. En `user\log\azahar_log.txt` debe aparecer `overriding built-in RomFS` y **no** debe aparecer `ThrowFatalError`. Si sigue en negro: comprueba que el `.romfs` está en la misma carpeta que la ROM y se llama exactamente como ella más `.romfs`, y enséñame las líneas `Critical`/`Error` del log. Luego yo elijo **Español** (no se puede cambiar después) y guardo pronto.
+
+## Paso 7. Lanzador de combates online (sin VPN)
+Con esto mis amigos y yo creamos sala y nos unimos con un código, sin tocar menús del emulador.
+
+1. Descarga en `<carpeta>\scripts\` este archivo:
+   https://raw.githubusercontent.com/enekosuke/pokemon-duallocke-3ds/ultrasol-amigos/scripts/combates-online.ps1
+   y en `<carpeta>\` este otro, renombrándolo `Combates Online.bat`:
+   https://raw.githubusercontent.com/enekosuke/pokemon-duallocke-3ds/ultrasol-amigos/5-Combates-Online.bat
+2. **Léelos** antes de usarlos. Solo deben: abrir `azahar-room.exe` (que viene con Azahar), editar el nombre de usuario de la consola 3DS de Azahar (hace copia `.antes-de-combates`), abrir el juego y rellenar el diálogo "Conectar directamente a sala". Consulta mi IP pública a `api.ipify.org` solo si pulso "Crear sala" sin túnel ni "misma red". Si ves algo más, avísame.
+3. Ponle un acceso directo a `Combates Online.bat` en mi escritorio.
+4. Ábrelo una vez para comprobar que detecta solo Azahar y mi juego (en la parte de "Ajustes" se pueden cambiar). No pulses "Crear sala" ni "Unirme" sin avisarme: abrirían el juego.
+5. La primera vez que cree una sala, Windows pedirá permiso de firewall para `azahar-room.exe`: tengo que aceptar en **redes privadas**.
+6. Explícame cómo se usa: pongo mi nombre (máx. 10 letras, distinto al de mis amigos), uno de nosotros pulsa **Crear sala**, comparte el código y los demás lo pegan y pulsan **Unirme**. Luego, dentro del juego, hay que ir a la Festi Plaza y retarse.
+7. Para jugar desde casas distintas **sin VPN** el anfitrión necesita una dirección pública: un túnel gratuito tipo playit.gg (UDP, puerto local 24872) o abrir el puerto UDP 24872 en el router. Si vivimos en la misma red, no hace falta nada. Es normal que no haya salas públicas ni UPnP: no lo intentes.
+
+Qué se ha comprobado y qué no: se probó con dos Azahar en un mismo PC (uno crea la sala, otro entra con el código y los dos aparecen dentro, 2/4 miembros). **No** se ha probado un combate real, ni conexión desde otra casa por túnel.
 
 ## Lo que incluye
 Iniciales, Pokémon salvajes (1025 de las 9 generaciones, fuerza parecida a los originales, sin legendarios), equipos de entrenadores, habilidades y ataques por nivel aleatorios, evoluciones por intercambio pasadas a nivel, Caramelo Raro en las tiendas normales a 10 ₽ y turbo con Tab.
